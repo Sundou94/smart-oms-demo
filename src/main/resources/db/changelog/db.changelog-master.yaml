@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-ddl-snapshots
+      author: smart-oms
+      changes:
+        - createTable:
+            tableName: ddl_snapshots
+            columns:
+              - column:
+                  name: id
+                  type: number(19,0)
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: schema_name
+                  type: varchar2(128)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: db_type
+                  type: varchar2(32)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ddl
+                  type: clob
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: timestamp
+                  constraints:
+                    nullable: false
